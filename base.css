@@ -1,0 +1,531 @@
+/*
+Variables        : --ui-{categoria}-{propiedad}-{escala}
+Utilities        : .u-
+Componentes (BEM): .c-block[__element][--modifier]
+Layouts          : .l-
+*/
+
+/* ==========================================================================
+   1. DECLARACIÓN DE CAPAS (CSS Cascade Layers)
+   ========================================================================== */
+@layer tokens, base, utilities, components, layouts;
+
+/* ==========================================================================
+   2. DESIGN TOKENS
+   ========================================================================== */
+@layer tokens {
+  /* ---------------------------------------------
+     CONFIGURACIÓN BASE
+     --------------------------------------------- */
+  :root {
+    color-scheme: light dark;
+
+    /* =========================================
+       COLORES — PALETA BASE (Light Mode)
+       ========================================= */
+    --ui-color-bg-primary: #f8fafc;
+    --ui-color-bg-surface: #ffffff;
+    --ui-color-bg-hover: #edf2fa;
+    --ui-color-bg-accent-soft: color-mix(in srgb, var(--ui-color-brand-primary) 8%, transparent);
+    --ui-color-bg-accent-strong: color-mix(in srgb, var(--ui-color-brand-primary) 15%, transparent);
+    --ui-color-bg-active: color-mix(in srgb, var(--ui-color-brand-primary) 15%, transparent);
+
+    --ui-color-border-default: #e2e8f0;
+
+    --ui-color-text-primary: #111c34;
+    --ui-color-text-secondary: #64748b;
+    --ui-color-text-inverse: #ffffff;
+
+    --ui-color-brand-primary: #6366f1;       /* Indigo 500 */
+    --ui-color-brand-primary-50: color-mix(in oklch, var(--ui-color-brand-primary) 10%, white);
+    --ui-color-brand-primary-100: color-mix(in oklch, var(--ui-color-brand-primary) 20%, white);
+    --ui-color-brand-primary-200: color-mix(in oklch, var(--ui-color-brand-primary) 35%, white);
+    --ui-color-brand-primary-300: color-mix(in oklch, var(--ui-color-brand-primary) 50%, white);
+    --ui-color-brand-primary-400: color-mix(in oklch, var(--ui-color-brand-primary) 70%, white);
+
+    /* =========================================
+       COLORES — ESTADOS / BADGES
+       ========================================= */
+    --ui-color-status-online: #10b981;
+
+    --ui-color-state-idle-bg: #fef3c7;
+    --ui-color-state-idle-text: #f59e0b;
+
+    --ui-color-state-error-bg: #fee2e2;
+    --ui-color-state-error-text: #ef4444;
+
+    --ui-color-state-success-bg: #d1fae5;
+    --ui-color-state-success-text: #059669;
+
+    --ui-color-state-info-bg: #dbeafe;
+    --ui-color-state-info-text: #3b82f6;
+
+    /* =========================================
+       COLORES — COMPONENTES ESPECÍFICOS
+       ========================================= */
+    --ui-color-aside-bg: #334155;
+    --ui-color-aside-text: #94a3b8;
+
+    /* =========================================
+       COLORES — GRÁFICOS (CHARTS)
+       ========================================= */
+    --ui-color-chart-1: #10b981;
+    --ui-color-chart-2: #0ea5e9;
+    --ui-color-chart-3: #f43f5e;
+    --ui-color-chart-4: #2563eb;
+    --ui-color-chart-5: #8b5cf6;
+    --ui-color-chart-6: #f59e0b;
+
+    --ui-color-chart-title: #0f172a;
+    --ui-color-chart-subtitle: #64748b;
+    --ui-color-chart-axis: #94a3b8;
+    --ui-color-chart-grid: color-mix(in srgb, var(--ui-color-bg-primary), #000 8%);
+
+    /* =========================================
+       TIPOGRAFÍA
+       ========================================= */
+    --ui-font-size-xs: 0.75rem;    /* 12px */
+    --ui-font-size-sm: 0.875rem;   /* 14px */
+    --ui-font-size-base: 1rem;     /* 16px */
+    --ui-font-size-lg: 1.125rem;   /* 18px */
+    --ui-font-size-xl: 1.5rem;     /* 24px */
+    --ui-font-size-2xl: 1.8rem;    /* 28.8px */
+
+    --ui-line-height-tight: 1.25;
+    --ui-line-height-normal: 1.5;
+    --ui-line-height-relaxed: 1.75;
+
+    /* =========================================
+       ESPACIADO (Reemplaza --gap-*)
+       ========================================= */
+    --ui-space-xs: 0.25rem;  /* 4px */
+    --ui-space-sm: 0.5rem;   /* 8px */
+    --ui-space-md: 1rem;     /* 16px */
+    --ui-space-lg: 1.5rem;   /* 24px */
+    --ui-space-xl: 2rem;     /* 32px */
+    --ui-space-2xl: 3rem;    /* 48px */
+
+    /* =========================================
+       BORDES — RADIO
+       ========================================= */
+    --ui-radius-sm: 0.25rem;   /* Botones, tags */
+    --ui-radius-md: 0.5rem;    /* Inputs, tarjetas */
+    --ui-radius-lg: 1rem;      /* Secciones grandes */
+    --ui-radius-full: 9999px;  /* Circular */
+
+    /* =========================================
+       BORDES — GROSOR
+       ========================================= */
+    --ui-border-width-xs: 0.03125rem;  /* 0.5px */
+    --ui-border-width-sm: 0.0625rem;   /* 1px */
+    --ui-border-width-md: 0.125rem;    /* 2px */
+    --ui-border-width-lg: 0.1875rem;   /* 3px */
+
+    /* =========================================
+       SOMBRAS
+       ========================================= */
+    --ui-shadow-sm: 0 0.0625rem 0.125rem rgba(0, 0, 0, 0.05);
+    --ui-shadow-md: 0 0.25rem 0.375rem rgba(0, 0, 0, 0.1),
+                    0 0.125rem 0.25rem rgba(0, 0, 0, 0.06);
+    --ui-shadow-lg: 0 0.625rem 0.9375rem rgba(0, 0, 0, 0.1),
+                    0 0.25rem 0.375rem rgba(0, 0, 0, 0.05);
+    --ui-shadow-card: 0 0.625rem 2.5rem rgba(0, 0, 0, 0.4);
+    --ui-shadow-btn-sm: 0 0 0.125rem rgba(0, 0, 0, 0.12), 0 0.125rem 0.125rem rgba(0, 0, 0, 0.2);
+    --ui-shadow-btn-md: 0 0 0.25rem rgba(0, 0, 0, 0.12), 0 0.1875rem 0.25rem rgba(0, 0, 0, 0.2);
+
+    /* =========================================
+       MOTION — DURACIONES
+       ========================================= */
+    --ui-motion-fast: 150ms;
+    --ui-motion-base: 200ms;
+    --ui-motion-slow: 280ms;
+    --ui-motion-enter: 400ms;
+    --ui-motion-exit: 300ms;
+    --ui-motion-card-enter: 600ms;
+    --ui-motion-title-enter: 500ms;
+
+    /* =========================================
+       MOTION — EASING
+       ========================================= */
+    --ui-ease-linear: linear;
+    --ui-ease-in: cubic-bezier(0.4, 0, 1, 1);
+    --ui-ease-out: cubic-bezier(0, 0, 0.2, 1);
+    --ui-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* =========================================
+       MOTION — TRANSICIONES PREDEFINIDAS
+       ========================================= */
+    --ui-transition-fast: all var(--ui-motion-fast) var(--ui-ease-out);
+    --ui-transition-base: all var(--ui-motion-base) var(--ui-ease-out);
+    --ui-transition-slow: all var(--ui-motion-slow) var(--ui-ease-in-out);
+
+    /* =========================================
+       BREAKPOINTS
+       ========================================= */
+    --ui-breakpoint-sm: 480px;
+    --ui-breakpoint-md: 768px;
+    --ui-breakpoint-lg: 1024px;
+    --ui-breakpoint-xl: 1280px;
+    --ui-breakpoint-2xl: 1536px;
+
+    /* =========================================
+       Z-INDEX
+       ========================================= */
+    --ui-z-back: -1;
+    --ui-z-base: 1;
+    --ui-z-dropdown: 1000;
+    --ui-z-sticky: 1100;
+    --ui-z-fixed: 1200;
+    --ui-z-overlay: 1300;
+    --ui-z-tooltip: 1400;
+    --ui-z-popover: 1500;
+    --ui-z-modal: 1600;
+    --ui-z-toast: 1700;
+    --ui-z-max: 9999;
+
+    /* =========================================
+       COMPONENTES ESPECÍFICOS (en rem)
+       ========================================= */
+    --ui-space-unit: 0.125rem;           /* 2px — Unidad matemática base */
+    --ui-login-card-width: 46.875rem;    /* 750px */
+    --ui-sidebar-width-collapsed: 3.625rem; /* 58px */
+  }
+
+  /* ==========================================================================
+     3. MODOS DE DENSIDAD (Compact / Base / Large)
+     ========================================================================== */
+
+  /* ---------------------------------------------
+     MODO BASE (Por defecto)
+     --------------------------------------------- */
+  :root[data-density="base"] {
+    --ui-font-size-sm: 0.875rem;
+    --ui-font-size-base: 1rem;
+    --ui-font-size-lg: 1.125rem;
+    --ui-font-size-xl: 1.5rem;
+
+    --ui-space-xs: 0.25rem;
+    --ui-space-sm: 0.5rem;
+    --ui-space-md: 1rem;
+    --ui-space-lg: 1.5rem;
+    --ui-space-xl: 2rem;
+    --ui-space-2xl: 3rem;
+
+    --ui-line-height-normal: 1.5;
+  }
+
+  /* ---------------------------------------------
+     MODO COMPACTO (Densidad Alta)
+     Ideal para dashboards con mucha data
+     --------------------------------------------- */
+  :root[data-density="compact"] {
+    --ui-font-size-sm: 0.75rem;    /* 12px */
+    --ui-font-size-base: 0.875rem; /* 14px */
+    --ui-font-size-lg: 1rem;       /* 16px */
+    --ui-font-size-xl: 1.25rem;    /* 20px */
+
+    --ui-space-xs: 0.15rem;        /* ~2.4px */
+    --ui-space-sm: 0.35rem;        /* ~5.6px */
+    --ui-space-md: 0.75rem;        /* 12px */
+    --ui-space-lg: 1rem;           /* 16px */
+    --ui-space-xl: 1.5rem;         /* 24px */
+    --ui-space-2xl: 2rem;          /* 32px */
+
+    --ui-line-height-normal: 1.35; /* Más ajustado para ahorrar verticalidad */
+  }
+
+  /* ---------------------------------------------
+     MODO GRANDE (Densidad Baja / Accesibilidad)
+     Ideal para pantallas táctiles o accesibilidad
+     --------------------------------------------- */
+  :root[data-density="large"] {
+    --ui-font-size-sm: 1rem;       /* 16px */
+    --ui-font-size-base: 1.125rem; /* 18px */
+    --ui-font-size-lg: 1.375rem;   /* 22px */
+    --ui-font-size-xl: 1.75rem;    /* 28px */
+
+    --ui-space-xs: 0.35rem;        /* ~5.6px */
+    --ui-space-sm: 0.75rem;        /* 12px */
+    --ui-space-md: 1.25rem;        /* 20px */
+    --ui-space-lg: 2rem;           /* 32px */
+    --ui-space-xl: 2.5rem;         /* 40px */
+    --ui-space-2xl: 3.5rem;        /* 56px */
+
+    --ui-line-height-normal: 1.6;  /* Más amplio para lectura cómoda */
+  }
+
+  /* ==========================================================================
+     4. DARK MODE — OVERRIDES
+     ========================================================================== */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      /* Paleta Base */
+      --ui-color-bg-primary: #202020;
+      --ui-color-bg-surface: #272727;
+      --ui-color-bg-hover: color-mix(in srgb, var(--ui-color-bg-surface) 20%, var(--ui-color-bg-primary));
+      --ui-color-bg-accent-soft: color-mix(in srgb, var(--ui-color-brand-primary) 20%, transparent);
+      --ui-color-bg-accent-strong: color-mix(in srgb, var(--ui-color-brand-primary) 30%, transparent);
+      --ui-color-bg-active: color-mix(in srgb, var(--ui-color-brand-primary) 15%, transparent);
+
+      --ui-color-border-default: color-mix(in srgb, var(--ui-color-bg-surface) 40%, white 5%);
+
+      --ui-color-text-primary: color-mix(in srgb, black 22%, white);
+      --ui-color-text-secondary: #94a3b8;
+
+      /* Estados / Badges */
+      --ui-color-state-idle-bg: #4a2c00;
+      --ui-color-state-idle-text: #fcd34d;
+
+      --ui-color-state-error-bg: #450a0a;
+      --ui-color-state-error-text: #f87171;
+
+      --ui-color-state-success-bg: #064e3b;
+      --ui-color-state-success-text: #6ee7b7;
+
+      --ui-color-state-info-bg: #1e3a8a;
+      --ui-color-state-info-text: #60a5fa;
+
+      /* Gráficos (Charts) */
+      --ui-color-chart-title: #f8fafc;
+      --ui-color-chart-subtitle: #94a3b8;
+      --ui-color-chart-axis: #525252;
+      --ui-color-chart-grid: color-mix(in srgb, var(--ui-color-bg-surface), #fff 6%);
+    }
+  }
+}
+
+/* ==========================================================================
+   5. BASE — RESET & GLOBAL STYLES
+   ========================================================================== */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    font-size: 100%; /* Respeta configuración del usuario */
+  }
+
+  body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: var(--ui-font-size-base);
+    line-height: var(--ui-line-height-normal);
+    color: var(--ui-color-text-primary);
+    background-color: var(--ui-color-bg-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  img,
+  video,
+  canvas {
+    max-width: 100%;
+    display: block;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+/* ==========================================================================
+   6. UTILITIES — EXAMPLE (Para referencia)
+   ========================================================================== */
+@layer utilities {
+  /* Display */
+  .u-d-none { display: none; }
+  .u-d-block { display: block; }
+  .u-d-flex { display: flex; }
+  .u-d-grid { display: grid; }
+
+  /* Flex */
+  .u-flex-1 { flex: 1 1 0%; }
+  .u-flex-center { display: flex; align-items: center; justify-content: center; }
+  .u-items-center { align-items: center; }
+  .u-justify-between { justify-content: space-between; }
+  .u-gap-xs { gap: var(--ui-space-xs); }
+  .u-gap-sm { gap: var(--ui-space-sm); }
+  .u-gap-md { gap: var(--ui-space-md); }
+  .u-gap-lg { gap: var(--ui-space-lg); }
+
+  /* Spacing */
+  .u-p-xs { padding: var(--ui-space-xs); }
+  .u-p-sm { padding: var(--ui-space-sm); }
+  .u-p-md { padding: var(--ui-space-md); }
+  .u-p-lg { padding: var(--ui-space-lg); }
+  .u-m-xs { margin: var(--ui-space-xs); }
+  .u-m-sm { margin: var(--ui-space-sm); }
+  .u-m-md { margin: var(--ui-space-md); }
+  .u-m-lg { margin: var(--ui-space-lg); }
+  .u-mb-0 { margin-bottom: 0; }
+
+  /* Typography */
+  .u-text-xs { font-size: var(--ui-font-size-xs); }
+  .u-text-sm { font-size: var(--ui-font-size-sm); }
+  .u-text-base { font-size: var(--ui-font-size-base); }
+  .u-text-lg { font-size: var(--ui-font-size-lg); }
+  .u-text-xl { font-size: var(--ui-font-size-xl); }
+  .u-text-primary { color: var(--ui-color-text-primary); }
+  .u-text-secondary { color: var(--ui-color-text-secondary); }
+  .u-text-brand { color: var(--ui-color-brand-primary); }
+
+  /* Colors */
+  .u-bg-surface { background-color: var(--ui-color-bg-surface); }
+  .u-bg-brand { background-color: var(--ui-color-brand-primary); }
+  .u-bg-error { background-color: var(--ui-color-state-error-bg); }
+  .u-bg-success { background-color: var(--ui-color-state-success-bg); }
+
+  /* Borders */
+  .u-rounded-sm { border-radius: var(--ui-radius-sm); }
+  .u-rounded-md { border-radius: var(--ui-radius-md); }
+  .u-rounded-lg { border-radius: var(--ui-radius-lg); }
+  .u-rounded-full { border-radius: var(--ui-radius-full); }
+  .u-border { border-width: var(--ui-border-width-sm); border-style: solid; border-color: var(--ui-color-border-default); }
+
+  /* Shadows */
+  .u-shadow-sm { box-shadow: var(--ui-shadow-sm); }
+  .u-shadow-md { box-shadow: var(--ui-shadow-md); }
+  .u-shadow-lg { box-shadow: var(--ui-shadow-lg); }
+
+  /* States */
+  .u-hover\\:bg-brand:hover { background-color: var(--ui-color-brand-primary); }
+  .u-focus\\:outline-none:focus { outline: none; }
+
+  /* Responsive (Manual Media Queries) */
+  @media (min-width: 768px) {
+    .u-md\\:d-flex { display: flex; }
+    .u-md\\:p-lg { padding: var(--ui-space-lg); }
+  }
+}
+
+/* ==========================================================================
+   7. COMPONENTS — EXAMPLE (BEM Pattern)
+   ========================================================================== */
+@layer components {
+  /* Button */
+  .c-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--ui-space-sm) var(--ui-space-md);
+    font-size: var(--ui-font-size-sm);
+    font-weight: 600;
+    border-radius: var(--ui-radius-md);
+    border: var(--ui-border-width-sm) solid transparent;
+    cursor: pointer;
+    transition: var(--ui-transition-base);
+  }
+
+  .c-btn--primary {
+    background-color: var(--ui-color-brand-primary);
+    color: var(--ui-color-text-inverse);
+  }
+
+  .c-btn--primary:hover {
+    background-color: color-mix(in srgb, var(--ui-color-brand-primary) 85%, black);
+  }
+
+  .c-btn--secondary {
+    background-color: var(--ui-color-bg-surface);
+    color: var(--ui-color-text-primary);
+    border-color: var(--ui-color-border-default);
+  }
+
+  /* Card */
+  .c-card {
+    background-color: var(--ui-color-bg-surface);
+    border-radius: var(--ui-radius-lg);
+    border: var(--ui-border-width-sm) solid var(--ui-color-border-default);
+    padding: var(--ui-space-lg);
+    box-shadow: var(--ui-shadow-md);
+  }
+
+  /* Table */
+  .c-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .c-table__header {
+    background-color: var(--ui-color-bg-surface);
+    border-bottom: var(--ui-border-width-sm) solid var(--ui-color-border-default);
+  }
+
+  .c-table__header--sticky {
+    position: sticky;
+    top: 0;
+    z-index: var(--ui-z-sticky);
+  }
+
+  .c-table__row {
+    border-bottom: var(--ui-border-width-sm) solid var(--ui-color-border-default);
+  }
+
+  .c-table__row:hover {
+    background-color: var(--ui-color-bg-hover);
+  }
+
+  /* Badge */
+  .c-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--ui-space-xs) var(--ui-space-sm);
+    font-size: var(--ui-font-size-xs);
+    font-weight: 500;
+    border-radius: var(--ui-radius-full);
+  }
+
+  .c-badge--success {
+    background-color: var(--ui-color-state-success-bg);
+    color: var(--ui-color-state-success-text);
+  }
+
+  .c-badge--error {
+    background-color: var(--ui-color-state-error-bg);
+    color: var(--ui-color-state-error-text);
+  }
+}
+
+/* ==========================================================================
+   8. LAYOUTS — EXAMPLE
+   ========================================================================== */
+@layer layouts {
+  .l-container {
+    width: 100%;
+    max-width: 1280px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: var(--ui-space-md);
+    padding-right: var(--ui-space-md);
+  }
+
+  .l-sidebar {
+    width: var(--ui-sidebar-width-collapsed);
+    background-color: var(--ui-color-aside-bg);
+    color: var(--ui-color-aside-text);
+  }
+
+  .l-grid {
+    display: grid;
+    gap: var(--ui-space-md);
+  }
+
+  .l-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ui-space-md);
+  }
+}
